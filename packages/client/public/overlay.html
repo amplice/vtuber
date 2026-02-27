@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VTuber Overlay</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: transparent;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+    .container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+    }
+    .info-bar {
+      display: flex;
+      gap: 16px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+    .info-bar .label {
+      color: #888;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .info-bar .value {
+      font-weight: 600;
+    }
+    #recent-speech {
+      margin-bottom: 8px;
+    }
+    .speech-line {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-bottom: 4px;
+      font-size: 15px;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="recent-speech"></div>
+    <div class="info-bar">
+      <div>
+        <div class="label">Activity</div>
+        <div class="value" id="activity">Starting up...</div>
+      </div>
+      <div>
+        <div class="label">Mood</div>
+        <div class="value" id="mood">neutral</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/overlay.ts"></script>
+</body>
+</html>

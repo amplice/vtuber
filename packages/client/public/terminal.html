@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VTuber Terminal</title>
+  <style>
+    * { margin: 0; padding: 0; }
+    body {
+      background: #0a0a0a;
+      color: #00ff41;
+      font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+      font-size: 14px;
+      padding: 12px;
+    }
+    #terminal-output {
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-y: auto;
+      height: 100vh;
+      line-height: 1.4;
+    }
+    /* Scrollbar styling */
+    #terminal-output::-webkit-scrollbar { width: 6px; }
+    #terminal-output::-webkit-scrollbar-track { background: #0a0a0a; }
+    #terminal-output::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <pre id="terminal-output"></pre>
+  <script type="module" src="/src/terminal.ts"></script>
+</body>
+</html>
